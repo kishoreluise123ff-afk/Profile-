@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KISHORE LUIZE</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --red: #D62828;
+    --red-dim: #8b1a1a;
+    --iron: #1c1c1e;
+    --iron2: #2a2a2d;
+    --muted: #888;
+    --plate: #3a3a3c;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 60px 24px 40px;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 30%, #3a0000 0%, transparent 70%);
+    z-index: 0;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(214,40,40,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(214,40,40,0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+    z-index: 0;
+  }
+
+  .hero > * { position: relative; z-index: 1; }
+
+  .badge {
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--red);
+    border: 1px solid var(--red-dim);
+    padding: 6px 16px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 18vw, 160px);
+    line-height: 0.9;
+    letter-spacing: 0.02em;
+    color: var(--white);
+    text-shadow: 0 0 80px rgba(214,40,40,0.4);
+  }
+
+  .hero-name span {
+    color: var(--red);
+    display: block;
+  }
+
+  .hero-tagline {
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(11px, 2vw, 14px);
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 20px;
+  }
+
+  .hero-brand {
+    margin-top: 32px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(22px, 5vw, 38px);
+    letter-spacing: 0.08em;
+    color: var(--red);
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--plate);
+    letter-spacing: 0.2em;
+    animation: pulse 2s ease-in-out infinite;
+    z-index: 1;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  .ticker {
+    background: var(--red);
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .ticker-inner {
+    display: inline-block;
+    animation: ticker 12s linear infinite;
+  }
+
+  .ticker-inner span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.15em;
+    color: var(--white);
+    padding: 0 40px;
+  }
+
+  .ticker-inner span.dot {
+    color: rgba(255,255,255,0.4);
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  section {
+    padding: 80px 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--red);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 8vw, 72px);
+    line-height: 1;
+    letter-spacing: 0.03em;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .about-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  @media (max-width: 600px) {
+    .about-body { grid-template-columns: 1fr; }
+  }
+
+  .about-text {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #bbb;
+  }
+
+  .about-text strong {
+    color: var(--white);
+    font-weight: 700;
+  }
+
+  .routine {
+    background: var(--iron);
+    border: 1px solid var(--plate);
+    border-radius: 4px;
+    padding: 24px;
+  }
+
+  .routine-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .routine-step {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--iron2);
+  }
+
+  .routine-step:last-child { border-bottom: none; }
+
+  .step-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--iron2);
+    border: 1px solid var(--plate);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+
+  .step-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 0.1em;
+    color: var(--white);
+  }
+
+  .step-arrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--red);
+    margin-left: auto;
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-top: 48px;
+  }
+
+  .stat-card {
+    background: var(--iron);
+    border: 1px solid var(--plate);
+    border-radius: 4px;
+    padding: 24px 20px;
+    text-align: center;
+    transition: border-color 0.2s;
+  }
+
+  .stat-card:hover { border-color: var(--red); }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    line-height: 1;
+    color: var(--red);
+  }
+
+  .stat-desc {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .quote-section {
+    background: var(--iron);
+    border-left: 4px solid var(--red);
+    padding: 40px 40px;
+    margin: 0 auto;
+    max-width: 900px;
+    text-align: center;
+  }
+
+  .quote-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(28px, 6vw, 52px);
+    letter-spacing: 0.05em;
+    color: var(--white);
+    line-height: 1.15;
+  }
+
+  .quote-text .highlight { color: var(--red); }
+
+  .quote-sub {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.2em;
+    margin-top: 16px;
+    text-transform: uppercase;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+    margin-top: 32px;
+  }
+
+  @media (max-width: 500px) {
+    .gallery { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .gallery-item {
+    aspect-ratio: 1;
+    background: var(--iron);
+    border: 1px solid var(--iron2);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s;
+  }
+
+  .gallery-item:hover { border-color: var(--red); }
+
+  .gallery-item-inner {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--plate);
+  }
+
+  .gallery-item-inner svg {
+    width: 32px;
+    height: 32px;
+    opacity: 0.5;
+  }
+
+  .gallery-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: var(--plate);
+    text-transform: uppercase;
+  }
+
+  .gallery-item:nth-child(1) { background: #1a0f0f; }
+  .gallery-item:nth-child(2) { background: #0f0f1a; }
+  .gallery-item:nth-child(4) { background: #0f1a0f; }
+  .gallery-item:nth-child(6) { background: #1a100f; }
+
+  .ig-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 32px;
+    background: transparent;
+    border: 1px solid var(--red);
+    color: var(--red);
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 12px 28px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+    border-radius: 2px;
+  }
+
+  .ig-link:hover {
+    background: var(--red);
+    color: var(--white);
+  }
+
+  footer {
+    border-top: 1px solid var(--iron2);
+    padding: 40px 24px;
+    text-align: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--plate);
+    letter-spacing: 0.15em;
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-grid"></div>
+  <div class="badge">@luizeflex &nbsp;·&nbsp; Instagram</div>
+  <div class="hero-name">
+    KISHORE<span>LUIZE</span>
+  </div>
+  <p class="hero-tagline">Gym Freak &nbsp;·&nbsp; No Days Off &nbsp;·&nbsp; Born to Lift</p>
+  <div class="hero-brand">Kishoree ilaaaaa Da MAMAA DAWWWW</div>
+  <div class="scroll-hint">↓ &nbsp; SCROLL &nbsp; ↓</div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>EAT</span><span class="dot">→</span>
+    <span>GYM</span><span class="dot">→</span>
+    <span>SLEEP</span><span class="dot">→</span>
+    <span>REPEAT</span><span class="dot">⚡</span>
+    <span>EAT</span><span class="dot">→</span>
+    <span>GYM</span><span class="dot">→</span>
+    <span>SLEEP</span><span class="dot">→</span>
+    <span>REPEAT</span><span class="dot">⚡</span>
+    <span>EAT</span><span class="dot">→</span>
+    <span>GYM</span><span class="dot">→</span>
+    <span>SLEEP</span><span class="dot">→</span>
+    <span>REPEAT</span><span class="dot">⚡</span>
+    <span>EAT</span><span class="dot">→</span>
+    <span>GYM</span><span class="dot">→</span>
+    <span>SLEEP</span><span class="dot">→</span>
+    <span>REPEAT</span><span class="dot">⚡</span>
+  </div>
+</div>
+
+<section>
+  <p class="section-label">// who is he</p>
+  <h2 class="section-title">The Grind</h2>
+  <div class="about-body">
+    <p class="about-text">
+      <strong>Kishore Luize</strong> doesn't do rest days. A self-proclaimed gym freak with a lifestyle so locked in, it barely needs a schedule — just a barbell and a meal. Every single day is a chapter in the same relentless story: <strong>fuel, forge, recover, repeat.</strong><br/><br/>
+      No excuses. No shortcuts. Just iron and will.
+    </p>
+    <div class="routine">
+      <p class="routine-title">// daily protocol</p>
+      <div class="routine-step">
+        <div class="step-icon">🍽️</div>
+        <span class="step-label">EAT</span>
+        <span class="step-arrow">→</span>
+      </div>
+      <div class="routine-step">
+        <div class="step-icon">🏋️</div>
+        <span class="step-label">GYM</span>
+        <span class="step-arrow">→</span>
+      </div>
+      <div class="routine-step">
+        <div class="step-icon">💤</div>
+        <span class="step-label">SLEEP</span>
+        <span class="step-arrow">→</span>
+      </div>
+      <div class="routine-step">
+        <div class="step-icon">🔁</div>
+        <span class="step-label">REPEAT</span>
+        <span class="step-arrow">∞</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="quote-section">
+  <p class="quote-text">
+    <span class="highlight">Kishoree ilaaaaa</span><br/>
+    Da MAMAA DAWWWW
+  </p>
+  <p class="quote-sub">— The one and only —</p>
+</div>
+
+<section>
+  <p class="section-label">// by the numbers</p>
+  <h2 class="section-title">The Stats</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-num">365</div>
+      <div class="stat-desc">days of grind</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">0</div>
+      <div class="stat-desc">rest days taken</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">∞</div>
+      <div class="stat-desc">reps remaining</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">1</div>
+      <div class="stat-desc">mission: lift more</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="section-label">// moments</p>
+  <h2 class="section-title">Gallery</h2>
+  <div class="gallery">
+    <div class="gallery-item"><div class="gallery-item-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4"/></svg>
+      <span class="gallery-label">@luizeflex</span>
+    </div></div>
+    <div class="gallery-item"><div class="gallery-item-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4"/></svg>
+      <span class="gallery-label">@luizeflex</span>
+    </div></div>
+    <div class="gallery-item"><div class="gallery-item-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4"/></svg>
+      <span class="gallery-label">@luizeflex</span>
+    </div></div>
+    <div class="gallery-item"><div class="gallery-item-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4"/></svg>
+      <span class="gallery-label">@luizeflex</span>
+    </div></div>
+    <div class="gallery-item"><div class="gallery-item-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4"/></svg>
+      <span class="gallery-label">@luizeflex</span>
+    </div></div>
+    <div class="gallery-item"><div class="gallery-item-inner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4"/></svg>
+      <span class="gallery-label">@luizeflex</span>
+    </div></div>
+  </div>
+  <div style="text-align:center">
+    <a class="ig-link" href="https://www.instagram.com/luizeflex/" target="_blank">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      Follow @luizeflex
+    </a>
+  </div>
+</section>
+
+<footer>
+  &copy; 2025 KISHORE LUIZE &nbsp;·&nbsp; @luizeflex &nbsp;·&nbsp; ALL RIGHTS RESERVED
+</footer>
+
+</body>
+</html>
